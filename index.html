@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuaKali Connect - Kenya's Premier Job Platform</title>
+    <meta name="description" content="Connect with Jua Kali opportunities in Kenya">
+    <meta name="author" content="JuaKali Connect">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="briefcase" class="h-8 w-8 text-green-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">JuaKali Connect</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#jobs" class="text-gray-700 hover:text-green-600 transition-colors">Find Jobs</a>
+                    <a href="#freelancing" class="text-gray-700 hover:text-green-600 transition-colors">Freelancing Sites</a>
+                    <a href="#employers" class="text-gray-700 hover:text-green-600 transition-colors">For Employers</a>
+                    <a href="#about" class="text-gray-700 hover:text-green-600 transition-colors">About</a>
+                </nav>
+                <div class="flex space-x-4">
+                    <button class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors">Sign In</button>
+                    <button class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">Post a Job</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-green-50 to-blue-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+                    Connect with <span class="text-green-600">Jua Kali</span> Opportunities
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Kenya's premier platform connecting skilled workers with employers in the informal sector. 
+                    Find jobs in construction, mechanics, tailoring, and more.
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-6 mb-12">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 relative">
+                            <i data-lucide="search" class="absolute left-3 top-3 h-5 w-5 text-gray-400"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Job title, skills, or company" 
+                                class="w-full pl-10 pr-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                id="jobSearch"
+                            />
+                        </div>
+                        <div class="flex-1 relative">
+                            <i data-lucide="map-pin" class="absolute left-3 top-3 h-5 w-5 text-gray-400"></i>
+                            <input 
+                                type="text" 
+                                placeholder="Location (e.g., Nairobi, Mombasa)" 
+                                class="w-full pl-10 pr-4 py-3 text-lg border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                id="locationSearch"
+                            />
+                        </div>
+                        <button 
+                            class="px-8 py-3 text-lg bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+                            onclick="searchJobs()"
+                        >
+                            Search Jobs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">10,000+</div>
+                        <div class="text-gray-600">Active Jobs</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">25,000+</div>
+                        <div class="text-gray-600">Job Seekers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-600">5,000+</div>
+                        <div class="text-gray-600">Employers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Categories -->
+    <section class="py-16 bg-white" id="jobs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Popular Job Categories</h2>
+                <p class="text-lg text-gray-600">Explore opportunities in Kenya's thriving jua kali sector</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobCategories">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Freelancing Sites Section -->
+    <section class="py-16 bg-blue-50" id="freelancing">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">International Freelancing Opportunities</h2>
+                <p class="text-lg text-gray-600 mb-8">Access global freelancing platforms available to Kenyan citizens and earn in USD, EUR, and other international currencies</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Writing & Content Creation -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">✍️ Writing & Content</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.upwork.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Upwork - Global freelancing platform
+                        </a>
+                        <a href="https://www.freelancer.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Freelancer.com - Compete for projects
+                        </a>
+                        <a href="https://www.fiverr.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Fiverr - Sell your services
+                        </a>
+                        <a href="https://www.textbroker.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Textbroker - Content writing
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Transcription & Data Entry -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">🎧 Transcription & Data</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.rev.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Rev.com - Transcription services
+                        </a>
+                        <a href="https://www.transcribeme.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            TranscribeMe - Audio transcription
+                        </a>
+                        <a href="https://www.gotranscript.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            GoTranscript - Transcription work
+                        </a>
+                        <a href="https://www.clickworker.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Clickworker - Micro jobs
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tech & Design -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">💻 Tech & Design</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.toptal.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Toptal - Top 3% of freelancers
+                        </a>
+                        <a href="https://www.guru.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Guru - Professional services
+                        </a>
+                        <a href="https://www.peopleperhour.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            PeoplePerHour - Hourly work
+                        </a>
+                        <a href="https://www.99designs.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            99designs - Design contests
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Virtual Assistance -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">📋 Virtual Assistance</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.belay.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Belay - Virtual assistant roles
+                        </a>
+                        <a href="https://www.fancyhands.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Fancy Hands - Virtual tasks
+                        </a>
+                        <a href="https://www.zirtual.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Zirtual - Dedicated assistants
+                        </a>
+                        <a href="https://www.remotasks.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Remotasks - AI training tasks
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Teaching & Training -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">🎓 Teaching & Training</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.preply.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Preply - Online tutoring
+                        </a>
+                        <a href="https://www.italki.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            italki - Language teaching
+                        </a>
+                        <a href="https://www.cambly.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Cambly - English conversation
+                        </a>
+                        <a href="https://www.udemy.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Udemy - Create courses
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Customer Support -->
+                <div class="card freelancing-card">
+                    <h3 class="text-xl font-semibold mb-4 text-green-600">📞 Customer Support</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.liveworld.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            LiveWorld - Social media moderation
+                        </a>
+                        <a href="https://www.arise.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Arise - Customer service
+                        </a>
+                        <a href="https://www.working.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Working.com - Remote support
+                        </a>
+                        <a href="https://www.concentrix.com" target="_blank" class="freelance-link">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                            Concentrix - Call center work
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Freelancing Tips -->
+            <div class="mt-12 bg-white rounded-lg shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">💡 Freelancing Tips for Kenyans</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💳</span>
+                        </div>
+                        <h4 class="font-semibold mb-2">Payment Setup</h4>
+                        <p class="text-sm text-gray-600">Set up Payoneer, Wise, or PayPal for international payments</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📋</span>
+                        </div>
+                        <h4 class="font-semibold mb-2">Strong Profile</h4>
+                        <p class="text-sm text-gray-600">Create compelling profiles highlighting your skills and experience</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">⭐</span>
+                        </div>
+                        <h4 class="font-semibold mb-2">Build Reviews</h4>
+                        <p class="text-sm text-gray-600">Start with smaller projects to build ratings and testimonials</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💪</span>
+                        </div>
+                        <h4 class="font-semibold mb-2">Skill Development</h4>
+                        <p class="text-sm text-gray-600">Continuously improve your skills through online courses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Jobs</h2>
+                <p class="text-lg text-gray-600">Latest opportunities from top employers</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="featuredJobs">
+                <!-- Jobs will be populated by JavaScript -->
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="px-6 py-3 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors inline-flex items-center">
+                    View All Jobs 
+                    <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Employers Section -->
+    <section class="py-16 bg-green-600 text-white" id="employers">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        Find Skilled Workers for Your Business
+                    </h2>
+                    <p class="text-xl mb-8 text-green-100">
+                        Connect with talented professionals in construction, mechanics, tailoring, 
+                        food service, and other jua kali sectors across Kenya.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-green-200"></i>
+                            <span>Access to 25,000+ skilled workers</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-green-200"></i>
+                            <span>Post jobs for free</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-green-200"></i>
+                            <span>Quick and easy hiring process</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle" class="h-6 w-6 text-green-200"></i>
+                            <span>Support in English and Swahili</span>
+                        </div>
+                    </div>
+                    
+                    <button class="px-6 py-3 bg-white text-green-600 rounded-md hover:bg-gray-100 transition-colors">
+                        Start Hiring Today
+                    </button>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6">Why Choose JuaKali Connect?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="text-center">
+                                <i data-lucide="users" class="h-12 w-12 mx-auto mb-3 text-green-200"></i>
+                                <div class="text-2xl font-bold">98%</div>
+                                <div class="text-green-100">Employer Satisfaction</div>
+                            </div>
+                            <div class="text-center">
+                                <i data-lucide="briefcase" class="h-12 w-12 mx-auto mb-3 text-green-200"></i>
+                                <div class="text-2xl font-bold">72h</div>
+                                <div class="text-green-100">Average Hire Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Success Stories</h2>
+                <p class="text-lg text-gray-600">Hear from our community of job seekers and employers</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="testimonials">
+                <!-- Testimonials will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="briefcase" class="h-8 w-8 text-green-400"></i>
+                        <h3 class="text-xl font-bold">JuaKali Connect</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Connecting Kenya's skilled workers with meaningful employment opportunities.
+                    </p>
+                    <div class="flex space-x-4">
+                        <i data-lucide="phone" class="h-5 w-5 text-gray-400"></i>
+                        <i data-lucide="mail" class="h-5 w-5 text-gray-400"></i>
+                        <i data-lucide="map" class="h-5 w-5 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Job Seekers</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Browse Jobs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Create Profile</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Career Advice</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Employers</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Post a Job</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Find Talent</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 JuaKali Connect. All rights reserved. Made with ❤️ for Kenya's workforce.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

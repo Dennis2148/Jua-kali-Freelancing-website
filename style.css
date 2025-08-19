@@ -1,0 +1,185 @@
+
+/* Custom styles for JuaKali Connect */
+
+/* Additional hover effects */
+.job-category-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.freelancing-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth transitions */
+.job-category-card,
+.job-card,
+.testimonial-card,
+.freelancing-card,
+button,
+input {
+    transition: all 0.3s ease;
+}
+
+/* Custom card styles */
+.card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge-urgent {
+    background-color: #ef4444;
+    color: white;
+}
+
+.badge-outline {
+    border: 1px solid #d1d5db;
+    background-color: transparent;
+    color: #374151;
+}
+
+/* Star rating */
+.star {
+    color: #fbbf24;
+    fill: currentColor;
+}
+
+/* Freelancing links styles */
+.freelance-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: #374151;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.freelance-link:hover {
+    background-color: #e2e8f0;
+    border-color: #059669;
+    color: #059669;
+    transform: translateX(2px);
+}
+
+.freelance-link i {
+    margin-right: 0.5rem;
+    color: #6b7280;
+}
+
+.freelance-link:hover i {
+    color: #059669;
+}
+
+/* Freelancing card specific styles */
+.freelancing-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.freelancing-card h3 {
+    border-bottom: 2px solid #10b981;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .search-input {
+        margin-bottom: 1rem;
+    }
+    
+    .freelancing-card {
+        margin-bottom: 1rem;
+    }
+    
+    .freelance-link {
+        font-size: 0.875rem;
+        padding: 0.625rem 0.875rem;
+    }
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Additional animation for freelance links */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.freelancing-card .freelance-link {
+    animation: slideIn 0.3s ease-out;
+}
+
+.freelancing-card .freelance-link:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.freelancing-card .freelance-link:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.freelancing-card .freelance-link:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.freelancing-card .freelance-link:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
